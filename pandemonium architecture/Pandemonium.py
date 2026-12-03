@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-DATA_DIR = Path(__file__).parent / "data"
+DATA_DIR = Path(__file__).parent.parent / "data"  # shared by all models
 
 
 # --------------------------------------------------------------------------
