@@ -1,0 +1,7 @@
+Final pandemonium model (saved 2026-12-03 15:26)
+2000 subdemons, settings {'n': 2000, 'kinds': ['greater', 'equal', 'max'], 'sharpness': 20.0, 'bell_width': 0.2, 'max_side': 10}
+gradient descent lr 0.05, 20 epochs; 5 generations dropping 40%; seed 0
+
+train accuracy 0.9987  (67 of 50000 wrong)
+val   accuracy 0.9781  (219 of 10000 wrong)
+test  accuracy 0.9809  (191 of 10000 wrong)

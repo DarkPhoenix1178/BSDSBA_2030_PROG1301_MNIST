@@ -1,0 +1,156 @@
+model,seed,test_set,accuracy
+"final model (2000, no density)",0,clean,0.9809
+"final model (2000, no density)",0,rotated,0.9705
+"final model (2000, no density)",0,sheared,0.9776
+"final model (2000, no density)",0,resized,0.9275
+"final model (2000, no density)",0,all three,0.9051
+only density,0,clean,0.9136
+only density,0,rotated,0.889
+only density,0,sheared,0.906
+only density,0,resized,0.7437
+only density,0,all three,0.7048
+only density,1,clean,0.9163
+only density,1,rotated,0.8905
+only density,1,sheared,0.9064
+only density,1,resized,0.7543
+only density,1,all three,0.7116
+only density,2,clean,0.9159
+only density,2,rotated,0.892
+only density,2,sheared,0.9054
+only density,2,resized,0.7485
+only density,2,all three,0.7077
+only density,3,clean,0.9152
+only density,3,rotated,0.8892
+only density,3,sheared,0.9065
+only density,3,resized,0.7495
+only density,3,all three,0.7044
+only density,4,clean,0.9149
+only density,4,rotated,0.8852
+only density,4,sheared,0.903
+only density,4,resized,0.747
+only density,4,all three,0.7034
+only greater,0,clean,0.9555
+only greater,0,rotated,0.9389
+only greater,0,sheared,0.9519
+only greater,0,resized,0.8625
+only greater,0,all three,0.8338
+only greater,1,clean,0.9548
+only greater,1,rotated,0.9319
+only greater,1,sheared,0.9481
+only greater,1,resized,0.848
+only greater,1,all three,0.8155
+only greater,2,clean,0.9541
+only greater,2,rotated,0.9353
+only greater,2,sheared,0.9491
+only greater,2,resized,0.8685
+only greater,2,all three,0.8333
+only greater,3,clean,0.9574
+only greater,3,rotated,0.937
+only greater,3,sheared,0.9521
+only greater,3,resized,0.8482
+only greater,3,all three,0.8185
+only greater,4,clean,0.9563
+only greater,4,rotated,0.9368
+only greater,4,sheared,0.9476
+only greater,4,resized,0.8478
+only greater,4,all three,0.8186
+only equal,0,clean,0.9506
+only equal,0,rotated,0.9362
+only equal,0,sheared,0.9447
+only equal,0,resized,0.848
+only equal,0,all three,0.8164
+only equal,1,clean,0.9505
+only equal,1,rotated,0.9352
+only equal,1,sheared,0.9431
+only equal,1,resized,0.8415
+only equal,1,all three,0.8107
+only equal,2,clean,0.9566
+only equal,2,rotated,0.939
+only equal,2,sheared,0.9505
+only equal,2,resized,0.8653
+only equal,2,all three,0.8387
+only equal,3,clean,0.9554
+only equal,3,rotated,0.9327
+only equal,3,sheared,0.949
+only equal,3,resized,0.8596
+only equal,3,all three,0.8269
+only equal,4,clean,0.9571
+only equal,4,rotated,0.939
+only equal,4,sheared,0.9498
+only equal,4,resized,0.8442
+only equal,4,all three,0.8159
+only max,0,clean,0.9571
+only max,0,rotated,0.9386
+only max,0,sheared,0.9507
+only max,0,resized,0.8505
+only max,0,all three,0.8194
+only max,1,clean,0.9583
+only max,1,rotated,0.9405
+only max,1,sheared,0.9542
+only max,1,resized,0.8531
+only max,1,all three,0.8242
+only max,2,clean,0.9598
+only max,2,rotated,0.942
+only max,2,sheared,0.9538
+only max,2,resized,0.8575
+only max,2,all three,0.8254
+only max,3,clean,0.9597
+only max,3,rotated,0.9408
+only max,3,sheared,0.9529
+only max,3,resized,0.855
+only max,3,all three,0.825
+only max,4,clean,0.9574
+only max,4,rotated,0.9373
+only max,4,sheared,0.9528
+only max,4,resized,0.8508
+only max,4,all three,0.8191
+all four,0,clean,0.9549
+all four,0,rotated,0.9346
+all four,0,sheared,0.9492
+all four,0,resized,0.8325
+all four,0,all three,0.8015
+all four,1,clean,0.9557
+all four,1,rotated,0.9395
+all four,1,sheared,0.9459
+all four,1,resized,0.8456
+all four,1,all three,0.8178
+all four,2,clean,0.9544
+all four,2,rotated,0.9388
+all four,2,sheared,0.9503
+all four,2,resized,0.8528
+all four,2,all three,0.8234
+all four,3,clean,0.9534
+all four,3,rotated,0.9359
+all four,3,sheared,0.9462
+all four,3,resized,0.8244
+all four,3,all three,0.7992
+all four,4,clean,0.9541
+all four,4,rotated,0.9356
+all four,4,sheared,0.9454
+all four,4,resized,0.8362
+all four,4,all three,0.8089
+without density,0,clean,0.9557
+without density,0,rotated,0.9396
+without density,0,sheared,0.9502
+without density,0,resized,0.8428
+without density,0,all three,0.8162
+without density,1,clean,0.9575
+without density,1,rotated,0.9418
+without density,1,sheared,0.9524
+without density,1,resized,0.8655
+without density,1,all three,0.8328
+without density,2,clean,0.9581
+without density,2,rotated,0.9409
+without density,2,sheared,0.9532
+without density,2,resized,0.8592
+without density,2,all three,0.8309
+without density,3,clean,0.96
+without density,3,rotated,0.9378
+without density,3,sheared,0.9508
+without density,3,resized,0.8446
+without density,3,all three,0.8153
+without density,4,clean,0.9593
+without density,4,rotated,0.9393
+without density,4,sheared,0.9551
+without density,4,resized,0.8586
+without density,4,all three,0.8238
