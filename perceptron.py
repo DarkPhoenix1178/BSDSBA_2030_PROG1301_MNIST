@@ -122,6 +122,38 @@ plt.show()
 predictions = predict(X_test, weights, bias)
 accuracy = np.mean(predictions == y_test) * 100
 
+# Confusion Matrix for this Test
+
+cm = np.zeros((10, 10), dtype=int)
+
+for actual, predicted in zip(y_test, predictions):
+    cm[actual, predicted] += 1
+
+plt.figure(figsize=(10, 8))
+
+plt.imshow(cm, interpolation='nearest', cmap='Blues')
+
+plt.title("MNIST Perceptron Confusion Matrix")
+plt.xlabel("Predicted Digit")
+plt.ylabel("Actual Digit")
+
+plt.colorbar()
+
+plt.xticks(np.arange(10))
+plt.yticks(np.arange(10))
+
+for i in range(10):
+    for j in range(10):
+        plt.text(
+            j, i, str(cm[i, j]),
+            ha='center',
+            va='center',
+            color='white' if cm[i, j] > cm.max() / 2 else 'black'
+        )
+
+plt.tight_layout()
+plt.show()
+
 print("Testing Accuracy:", accuracy, "%")
 plt.figure(figsize=(12, 5))
 
