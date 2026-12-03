@@ -1,0 +1,7 @@
+config,seed,train_acc,val_acc,seconds,settings
+baseline,0,0.95578,0.9464,1.8946021999872755,"{""n"": 300, ""kinds"": null, ""sharpness"": 10.0, ""bell_width"": 0.1, ""max_side"": 14, ""lr"": 0.01, ""train_size"": 50000, ""drop_frac"": 0.0}"
+baseline,1,0.959,0.9459,2.024369699996896,"{""n"": 300, ""kinds"": null, ""sharpness"": 10.0, ""bell_width"": 0.1, ""max_side"": 14, ""lr"": 0.01, ""train_size"": 50000, ""drop_frac"": 0.0}"
+baseline,2,0.95896,0.9515,1.8848290999885648,"{""n"": 300, ""kinds"": null, ""sharpness"": 10.0, ""bell_width"": 0.1, ""max_side"": 14, ""lr"": 0.01, ""train_size"": 50000, ""drop_frac"": 0.0}"
+combined best,0,0.99866,0.9781,98.596040000004,"{""n"": 2000, ""kinds"": [""greater"", ""equal"", ""max""], ""sharpness"": 20.0, ""bell_width"": 0.2, ""max_side"": 10, ""lr"": 0.05, ""train_size"": 50000, ""drop_frac"": 0.4}"
+combined best,1,0.9988,0.9779,68.56946850000531,"{""n"": 2000, ""kinds"": [""greater"", ""equal"", ""max""], ""sharpness"": 20.0, ""bell_width"": 0.2, ""max_side"": 10, ""lr"": 0.05, ""train_size"": 50000, ""drop_frac"": 0.4}"
+combined best,2,0.99884,0.9792,66.07758589999867,"{""n"": 2000, ""kinds"": [""greater"", ""equal"", ""max""], ""sharpness"": 20.0, ""bell_width"": 0.2, ""max_side"": 10, ""lr"": 0.05, ""train_size"": 50000, ""drop_frac"": 0.4}"
