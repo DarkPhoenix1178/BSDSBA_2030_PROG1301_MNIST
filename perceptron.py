@@ -79,8 +79,42 @@ plt.xlabel("Epoch")
 plt.ylabel("Training Accuracy (%)")
 
 plt.xticks(range(1, epochs + 1))
-plt.grid(True)
 
+plt.show()
+
+# Varying Learning Rate
+
+rates = np.linspace(0.002, 0.02, 10)
+test_accuracy = np.zeros(len(rates))
+
+for i, rate in enumerate(rates):
+    a, w, b = train_perceptron(
+        X_train,
+        y_train,
+        weights,
+        bias,
+        rate,
+        epochs
+    )
+
+    predicts = predict(X_test, weights, bias)
+    test_accuracy[i] = np.mean(predicts == y_test) * 100
+
+plt.figure(figsize=(8, 5))
+
+plt.plot(
+    rates,
+    test_accuracy,
+    marker='o',
+    linestyle='-',
+    color='blue'
+)
+
+plt.title("Testing Accuracy vs Learning Rate")
+plt.xlabel("Learning Rate")
+plt.ylabel("Testing Accuracy (%)")
+
+plt.xticks(rates)
 plt.show()
 
 # Testing
