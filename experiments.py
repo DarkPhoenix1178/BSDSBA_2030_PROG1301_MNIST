@@ -53,6 +53,10 @@ FACTORS = {
                   "fraction dropped per generation"),
 }
 CATEGORICAL = {"kinds", "selection"}
+# file-name order of the graphs, in the order to present them
+PRESENT_ORDER = ["train_size", "n_subdemons", "kinds", "rect_size",
+                 "sharpness", "bell_width", "learning_rate", "selection",
+                 "importance"]
 LOG_X = {"n_subdemons", "sharpness", "bell_width", "learning_rate",
          "train_size"}
 
@@ -242,6 +246,9 @@ def save(fig, name):
     folder = OUT / ("1_learning_method" if name == "methods.png"
                     else "2_configuration_study")
     folder.mkdir(parents=True, exist_ok=True)
+    stem = name.removesuffix(".png")
+    if stem in PRESENT_ORDER:
+        name = f"{PRESENT_ORDER.index(stem) + 1}_{name}"
     fig.savefig(folder / name)
     plt.close(fig)
 
