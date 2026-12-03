@@ -24,3 +24,4 @@ using:
 3. the pandemonium architecture
 
 For the perceptron, you may only use standard python and numpy.
+Pandemonium we could use a library
