@@ -7,6 +7,8 @@ from sklearn.datasets import fetch_openml
 
 from matplotlib.widgets import Button
 from scipy.ndimage import zoom, shift, center_of_mass
+from sklearn.metrics import confusion_matrix
+from matplotlib.colors import PowerNorm
 
 
 # Configuration
@@ -373,7 +375,65 @@ def visualize_predictions(images, actual, predictions):
     plt.tight_layout()
 
 
-# 12. Main program
+# 12. Confusion Matrix
+def visualize_confusion_matrix(actual, predictions):
+    actual = cp.asnumpy(actual)
+    predictions = cp.asnumpy(predictions)
+
+    matrix = confusion_matrix(
+        actual, predictions, labels=range(10)
+    )
+
+    fig, ax = plt.subplots(figsize=(10, 8))
+
+    image = ax.imshow(
+        matrix,
+        cmap="Blues",
+        norm=PowerNorm(gamma=0.35)
+    )
+
+    colorbar = fig.colorbar(image, ax=ax)
+    colorbar.set_label("Count")
+
+    ax.set_title("Bag of Patches - Confusion Matrix")
+    ax.set_xlabel("Predicted Digit")
+    ax.set_ylabel("Actual Digit")
+
+    ax.set_xticks(range(10))
+    ax.set_yticks(range(10))
+    ax.set_xticklabels(range(10))
+    ax.set_yticklabels(range(10))
+
+    # Write values inside each cell
+    max_value = matrix.max()
+
+    for i in range(matrix.shape[0]):
+        for j in range(matrix.shape[1]):
+            value = matrix[i, j]
+
+            if value > max_value * 0.5:
+                text_color = "white"
+            else:
+                text_color = "black"
+
+            ax.text(
+                j, i, str(value),
+                ha="center",
+                va="center",
+                color=text_color,
+                fontsize=10
+            )
+
+    plt.tight_layout()
+
+    fig.savefig(
+        "confusion_matrix.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+
+
+# 13. Main program
 def main():
     print("GPU devices:", cp.cuda.runtime.getDeviceCount())
 
@@ -453,6 +513,10 @@ def main():
 
     visualize_predictions(
         X_test, y_test, predictions
+    )
+
+    visualize_confusion_matrix(
+        y_test, predictions
     )
 
     draw_digit(
