@@ -79,7 +79,8 @@ def draw(image, rects=()):
 OUT = Path(__file__).parent / "results" / "3_model_inspection"
 BLUE, ORANGE, GREY = "#257de0", "#f47230", "#b8b8b8"
 RECT_COLORS = ("#e5322d", "#008a17", "#6a4ce2")  # rectangles A, B, C
-BLUES = LinearSegmentedColormap.from_list("blues", ["#ffffff", "#0e3d7e"])
+REDS = LinearSegmentedColormap.from_list(
+    "reds", ["#ffffff", "#f59a7a", "#8f1d14"])
 
 
 def save(fig, name):
@@ -97,17 +98,37 @@ def plot_report(labels, shrieks):
         1, 2, figsize=(13, 5.8), width_ratios=(1.15, 1),
         layout="constrained")
 
-    # power scale so that small numbers of mistakes remain visible
-    left.imshow(m, cmap=BLUES, norm=PowerNorm(0.35))
+    # Colour only the mistakes, scaled to the largest mistake of THIS run,
+    # so the correct counts on the diagonal don't wash them out.
+    wrong = m.copy()
+    np.fill_diagonal(wrong, 0)
+    norm = PowerNorm(1.6, vmin=0, vmax=max(wrong.max(), 1))  # >1: favour big
+    left.imshow(wrong, cmap=REDS, norm=norm)
+    # outline the five largest mistake counts (ties are all included)
+    counts = np.sort(wrong[wrong > 0])[::-1]
+    cutoff = counts[min(4, len(counts) - 1)] if len(counts) else np.inf
     for (r, c), v in np.ndenumerate(m):
+        correct, top = r == c, r != c and v >= cutoff
+        if correct:  # neutral: not part of the mistake colour scale
+            left.add_patch(Rectangle((c - 0.5, r - 0.5), 1, 1,
+                                     color="#e4e6ea"))
+        if top:
+            left.add_patch(Rectangle((c - 0.45, r - 0.45), 0.9, 0.9,
+                                     fill=False, edgecolor="#191919",
+                                     linewidth=2))
         if v:
-            left.text(c, r, v, ha="center", va="center", fontsize=8,
-                      color="white" if v > m.max() * 0.15 else "#191919")
+            dark = not correct and norm(v) > 0.45
+            left.text(c, r, v, ha="center", va="center",
+                      fontsize=11 if top else 8,
+                      fontweight="bold" if top else "normal",
+                      color="white" if dark else
+                      "#666666" if correct else "#191919")
     left.set_xticks(range(10))
     left.set_yticks(range(10))
     left.set_xlabel("guessed digit")
     left.set_ylabel("true digit")
-    left.set_title("Confusion matrix (off-diagonal = mistakes)", loc="left")
+    left.set_title("Mistakes (darker = more common; boxed = top five)\n"
+                   "grey diagonal = correct", loc="left", fontsize=11)
 
     groups = np.array_split(np.argsort(confidence(shrieks)), 5)
     acc = [100 * accuracy(pred[g], labels[g]) for g in groups]
